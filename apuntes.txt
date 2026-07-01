@@ -1,0 +1,90 @@
+https://es.mathworks.com/help/matlab/ref/surf.html
+https://es.mathworks.com/help/vision/ref/extracthogfeatures.html
+https://es.mathworks.com/help/matlab/ref/imread.html
+https://es.mathworks.com/help/vision/examples/digit-classification-using-hog-features.html
+https://es.mathworks.com/videos/face-recognition-with-matlab-120743.html
+
+https://www.elmundo.es/tecnologia/2020/02/24/5e4fb4c3fc6c83821f8b4642.html
+
+Fallos Algoritmo SimpleFaceRecognnition
+
+
+m/site/disenodeproyectossociales/capitulo-vi#:~:text=El%20análisis%20de%20alternativas%20consiste,social%20abordado%20por%20el%20proyecto.&text=Cabe%20destacar%20que%2C%20mientras%20el,mediante%20el%20árbol%20de%20objetivos.
+http://catarina.udlap.mx/u_dl_a/tales/documentos/lep/garcia_b_s/capitulo2.pdf
+https://www.mathworks.com/company/newsletters/articles/the-origins-of-matlab.html
+https://repositorio.espe.edu.ec/bitstream/21000/14075/1/T-ESPE-057635.pdf
+
+HOG + ECOC
+El descriptor HOG fue seleccionado por su capacidad para representar la estructura facial mediante gradientes orientados (Dalal y Triggs, 2005). 
+Para la clasificación se utilizó ECOC, técnica propuesta por Dietterich y Bakiri (1995) para extender clasificadores binarios a problemas multiclase. 
+En MATLAB, ECOC se implementa habitualmente utilizando clasificadores SVM como aprendices base. 
+Esta combinación resulta adecuada para el reconocimiento facial, existiendo trabajos previos que han empleado HOG junto con SVM obteniendo resultados 
+satisfactorios (Déniz et al., 2011).
+
+-PCA (Eigenfaces) + 1-NN (cosine)
+Se incluyó la combinación PCA (Eigenfaces) + 1-NN debido a que constituye uno de los enfoques clásicos más representativos del reconocimiento facial. 
+PCA permite reducir la dimensionalidad de las imágenes proyectándolas sobre un conjunto reducido de componentes principales denominadas 
+Eigenfaces (Turk y Pentland, 1991). Posteriormente, la clasificación se realiza mediante el algoritmo 1-Nearest Neighbour (1-NN), 
+que asigna cada imagen de prueba a la muestra de entrenamiento más próxima en el espacio de características. Este método fue elegido por su simplicidad, 
+bajo coste computacional y amplio uso como referencia en sistemas de reconocimiento facial basados en PCA (Cover y Hart, 1967; Zhao et al., 2003). 
+Para medir la similitud entre vectores se empleó la distancia coseno, ya que permite comparar eficazmente la orientación de los vectores de características 
+y reduce la influencia de variaciones globales de intensidad.
+
+Con esa redacción ya quedan justificadas y referenciadas las tres decisiones:
+PCA → Turk y Pentland (1991).
+1-NN → Cover y Hart (1967).
+Uso en reconocimiento facial → Zhao et al. (2003).
+
+-PCA (100D) + LDA (Fisherfaces)
+Se incluyó la combinación PCA + LDA, conocida clásicamente como Fisherfaces, por constituir una de las técnicas más relevantes dentro del reconocimiento facial clásico.
+ En una primera etapa se aplicó PCA para reducir la dimensionalidad de las imágenes y eliminar información redundante. 
+Posteriormente se empleó LDA (Linear Discriminant Analysis), cuyo objetivo es maximizar la separación entre individuos y minimizar la dispersión de las 
+muestras pertenecientes a una misma persona. Este enfoque fue propuesto por Belhumeur et al. (1997) como una mejora de Eigenfaces, demostrando una mayor 
+robustez frente a variaciones de iluminación y expresión facial. En este trabajo se utilizaron 100 componentes principales como paso previo a LDA, al 
+proporcionar un equilibrio adecuado entre reducción dimensional y conservación de información relevante.
+
+PCA (Eigenfaces)
+Turk, M., & Pentland, A. (1991). Eigenfaces for Recognition. Journal of Cognitive Neuroscience, 3(1), 71–86.
+Fisherfaces
+Belhumeur, P. N., Hespanha, J. P., & Kriegman, D. J. (1997). Eigenfaces vs. Fisherfaces: Recognition Using Class Specific Linear Projection. IEEE Transactions on Pattern Analysis and Machine Intelligence, 19(7), 711–720.
+Revisión general
+Zhao, W., Chellappa, R., Phillips, P. J., & Rosenfeld, A. (2003). Face Recognition: A Literature Survey. ACM Computing Surveys, 35(4), 399–458.
+
+-LBP + ECOC (SVM)
+Se seleccionó la combinación LBP + ECOC debido a que LBP (Local Binary Patterns) constituye uno de los descriptores de textura más utilizados en reconocimiento facial.
+ Este método representa cada rostro mediante patrones locales obtenidos a partir de la comparación entre píxeles vecinos, permitiendo capturar características
+ discriminantes de regiones como ojos, nariz y boca. La eficacia de LBP para reconocimiento facial fue demostrada por Ahonen et al. (2006). 
+Para la clasificación se empleó una máquina de vectores soporte (SVM), implementada en MATLAB mediante ECOC (Error Correcting Output Codes), 
+técnica utilizada para extender clasificadores binarios a problemas multiclase (Dietterich y Bakiri, 1995). Esta combinación permite evaluar el 
+rendimiento de descriptores basados en textura local frente a métodos basados en apariencia global como PCA o Fisherfaces.
+
+Ahonen, T., Hadid, A., & Pietikäinen, M. (2006). Face Description with Local Binary Patterns: Application to Face Recognition. IEEE Transactions on Pattern Analysis and Machine Intelligence, 28(12), 2037–2041.
+Cortes, C., & Vapnik, V. (1995). Support-Vector Networks. Machine Learning, 20(3), 273–297.
+Dietterich, T. G., & Bakiri, G. (1995). Solving Multiclass Learning Problems via Error-Correcting Output Codes. Journal of Artificial Intelligence Research, 2, 263–286.
+
+-PCA (Eigenfaces) + 1-NN (euclidean) [equiv. facerecog2]
+Se incluyó la combinación PCA (Eigenfaces) + 1-NN con distancia euclídea por tratarse de una de las configuraciones clásicas más utilizadas en reconocimiento facial. 
+PCA permite representar cada rostro mediante un conjunto reducido de componentes principales o Eigenfaces (Turk y Pentland, 1991), 
+mientras que la clasificación se realiza mediante el algoritmo 1-Nearest Neighbour (Cover y Hart, 1967). La similitud entre muestras se calculó mediante distancia 
+euclídea, una de las métricas más empleadas históricamente en sistemas basados en Eigenfaces. La inclusión de este modelo permite además comparar el efecto de
+diferentes métricas de distancia sobre el rendimiento del sistema, manteniendo constante tanto el método de extracción de características como el clasificador
+utilizado.
+
+Referencias
+Turk, M., & Pentland, A. (1991). Eigenfaces for Recognition. Journal of Cognitive Neuroscience, 3(1), 71–86.
+Cover, T., & Hart, P. (1967). Nearest Neighbor Pattern Classification. IEEE Transactions on Information Theory, 13(1), 21–27.
+Zhao, W., Chellappa, R., Phillips, P. J., & Rosenfeld, A. (2003). Face Recognition: A Literature Survey. ACM Computing Surveys, 35(4), 399–458.
+
+-PCA (Eigenfaces) + kNN (k=3, cosine)
+Se incluyó la combinación PCA + kNN debido a que constituye una extensión natural del enfoque clásico Eigenfaces.
+PCA permite representar cada rostro mediante un conjunto reducido de componentes principales (Turk y Pentland, 1991), 
+mientras que la clasificación se realiza mediante el algoritmo k-Nearest Neighbours. A diferencia de 1-NN, 
+que considera únicamente la muestra más cercana, kNN toma en cuenta varios vecinos y asigna la clase mediante votación mayoritaria, 
+aumentando la robustez frente a ruido y muestras atípicas (Cover y Hart, 1967). En este trabajo se seleccionó k=3 como compromiso entre simplicidad y estabilidad. 
+La similitud entre muestras se calculó mediante distancia coseno, ampliamente utilizada en espacios de características reducidos por PCA.
+
+Referencias
+Fix, E., & Hodges, J. L. (1951). Discriminatory Analysis, Nonparametric Discrimination: Consistency Properties. USAF School of Aviation Medicine.
+Cover, T., & Hart, P. (1967). Nearest Neighbor Pattern Classification. IEEE Transactions on Information Theory, 13(1), 21–27.
+Turk, M., & Pentland, A. (1991). Eigenfaces for Recognition. Journal of Cognitive Neuroscience, 3(1), 71–86.
+Zhao, W., Chellappa, R., Phillips, P. J., & Rosenfeld, A. (2003). Face Recognition: A Literature Survey. ACM Computing Surveys, 35(4), 399–458.

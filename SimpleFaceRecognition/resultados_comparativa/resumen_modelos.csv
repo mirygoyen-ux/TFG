@@ -1,0 +1,7 @@
+Modelo,Accuracy_pct,TrainTime_s
+HOG+ECOC,92.5,43.0035358
+PCA+1NN (cos),77.5,4.05e-05
+PCA->LDA,92.5,0.5926744
+LBP+ECOC,90,23.4015323
+PCA+1NN (euc),75,3.28e-05
+PCA+kNN-3 (cos),82.5,0.0479052

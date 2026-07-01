@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><project name="tfg" company="" webLink="http://" view-date="2026-09-09" view-index="1" gantt-divider-location="300" resource-divider-location="300" version="2.8.11" locale="es_ES">
+    <description/>
+    <view zooming-state="default:2" id="gantt-chart">
+        <field id="tpd3" name="Nombre" width="167" order="0"/>
+        <field id="tpd4" name="Fecha de inicio" width="65" order="1"/>
+        <field id="tpd5" name="Fecha de fin" width="64" order="2"/>
+        <timeline><![CDATA[2]]></timeline>
+        <option id="color.recent"><![CDATA[#ff9933 #ffff00 #00ff33 #ff66cc #9900cc]]></option>
+    </view>
+    <view id="resource-table">
+        <field id="0" name="Nombre" width="210" order="0"/>
+        <field id="1" name="Función" width="86" order="1"/>
+    </view>
+    <!-- -->
+    <calendars>
+        <day-types>
+            <day-type id="0"/>
+            <day-type id="1"/>
+            <default-week id="1" name="default" sun="1" mon="0" tue="0" wed="0" thu="0" fri="0" sat="1"/>
+            <only-show-weekends value="false"/>
+            <overriden-day-types/>
+            <days/>
+        </day-types>
+    </calendars>
+    <tasks empty-milestones="true">
+        <taskproperties>
+            <taskproperty id="tpd0" name="type" type="default" valuetype="icon"/>
+            <taskproperty id="tpd1" name="priority" type="default" valuetype="icon"/>
+            <taskproperty id="tpd2" name="info" type="default" valuetype="icon"/>
+            <taskproperty id="tpd3" name="name" type="default" valuetype="text"/>
+            <taskproperty id="tpd4" name="begindate" type="default" valuetype="date"/>
+            <taskproperty id="tpd5" name="enddate" type="default" valuetype="date"/>
+            <taskproperty id="tpd6" name="duration" type="default" valuetype="int"/>
+            <taskproperty id="tpd7" name="completion" type="default" valuetype="int"/>
+            <taskproperty id="tpd8" name="coordinator" type="default" valuetype="text"/>
+            <taskproperty id="tpd9" name="predecessorsr" type="default" valuetype="text"/>
+        </taskproperties>
+        <task id="0" name="Elección del tema e investigación inicial" color="#8cb6ce" meeting="false" start="2025-11-03" duration="20" complete="100" thirdDate="2025-10-27" thirdDate-constraint="0" expand="true"/>
+        <task id="2" name="Estudio de los algoritmos y primeras pruebas" color="#9900cc" meeting="false" start="2025-12-01" duration="40" complete="100" thirdDate="2025-11-13" thirdDate-constraint="0" expand="true"/>
+        <task id="4" name="Implementación del código" color="#ff66cc" meeting="false" start="2026-02-02" duration="40" complete="0" thirdDate="2025-11-13" thirdDate-constraint="0" expand="true"/>
+        <task id="6" name="Pruebas, resultados y análisis" color="#00ff33" meeting="false" start="2026-04-01" duration="30" complete="0" thirdDate="2026-01-05" thirdDate-constraint="0" expand="true"/>
+        <task id="8" name="Redacción de la memoria" color="#ffff00" meeting="false" start="2026-05-13" duration="50" complete="0" thirdDate="2026-01-05" thirdDate-constraint="0" expand="true"/>
+        <task id="10" name="Preparación de la defensa" color="#ff9933" meeting="false" start="2026-08-03" duration="20" complete="0" thirdDate="2026-01-05" thirdDate-constraint="0" expand="true"/>
+    </tasks>
+    <resources>
+        <resource id="0" name="Programador junior" function="SoftwareDevelopment:2" contacts="" phone="">
+            <rate name="standard" value="12"/>
+        </resource>
+    </resources>
+    <allocations>
+        <allocation task-id="0" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+        <allocation task-id="2" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+        <allocation task-id="4" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+        <allocation task-id="6" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+        <allocation task-id="8" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+        <allocation task-id="10" resource-id="0" function="SoftwareDevelopment:2" responsible="true" load="100.0"/>
+    </allocations>
+    <vacations/>
+    <previous/>
+    <roles roleset-name="Default"/>
+    <roles roleset-name="SoftwareDevelopment"/>
+</project>
